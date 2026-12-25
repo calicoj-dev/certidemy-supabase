@@ -1030,6 +1030,12 @@ const FINGERPRINTS = {
       ? { ran: true, why: `all ${total} real credentials have material_updated_at >= 2026-10-11` }
       : { ran: false, why: `${older} of ${total} real credentials predate 2026-10-11` };
   },
+  410: async () => {
+    /* 410 adds the boot camp tables (classes, codes, seats, progress). The seats table selectable is the print. */
+    return (await hasColumn("bootcamp_seats", "project_url"))
+      ? { ran: true, why: "bootcamp_seats.project_url is selectable" }
+      : { ran: false, why: "bootcamp_seats.project_url is not selectable" };
+  },
   409: async () => {
     /* 409 adds carousels (studio_pieces.deck), formats and the real story. The column selectable is the print. */
     return (await hasColumn("studio_pieces", "deck"))
