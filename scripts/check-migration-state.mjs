@@ -1030,6 +1030,15 @@ const FINGERPRINTS = {
       ? { ran: true, why: `all ${total} real credentials have material_updated_at >= 2026-10-11` }
       : { ran: false, why: `${older} of ${total} real credentials predate 2026-10-11` };
   },
+  411: async () => {
+    /* 411 adds the boot camp admin functions. They refuse the service key (no admin behind it), so any answer but 404 is the print. */
+    const r = await fetch(REST + "/rpc/admin_bootcamp_classes", {
+      method: "POST", headers: { ...H, "content-type": "application/json" }, body: "{}", signal: AbortSignal.timeout(45000),
+    });
+    return r.status !== 404
+      ? { ran: true, why: `admin_bootcamp_classes() exists (HTTP ${r.status})` }
+      : { ran: false, why: "admin_bootcamp_classes() does not exist" };
+  },
   410: async () => {
     /* 410 adds the boot camp tables (classes, codes, seats, progress). The seats table selectable is the print. */
     return (await hasColumn("bootcamp_seats", "project_url"))
